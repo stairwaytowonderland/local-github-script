@@ -1,5 +1,5 @@
 /**
- * Module to fetch GitHub API metadata.
+ * Module to fetch GitHub API metadata. x
  * Retrieves information like allowed scopes and rate limits.
  *
  * @module modules/api-metadata
