@@ -45,6 +45,11 @@ if (!owner || !repo) {
   process.exit(1)
 }
 
+if (!process.env.GITHUB_WORKSPACE) {
+  console.warn('GITHUB_WORKSPACE is not set. Setting it to the current working directory.')
+  process.env.GITHUB_WORKSPACE = process.cwd()
+}
+
 /**
  * Represents the GitHub [context]{@link GitHubContext}.
  *

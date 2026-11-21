@@ -84,7 +84,7 @@ const dotenvConfigDefaults = {override: true, debug: debugEnabled, encoding: 'ut
  * @type {string}
  * @default '.env'
  */
-const envPath = path.resolve(yaml?.['env-file'] ?? baseDir + '/.env')
+const envPath = path.resolve(baseDir, yaml?.['env-file'] ?? '.env')
 
 console.debug(`Using dotenv configuration: ${JSON.stringify(dotenvConfigDefaults)}`)
 let env
@@ -136,7 +136,7 @@ console.debug(`Using configuration options: ${JSON.stringify(opts, null, 2)}`)
  * @returns {string} The absolute path to the configuration file.
  */
 function getConfigPath(configFile = [cliArgs.configPath, 'config.yaml'], loadBase = baseDir) {
-  console.debug(`Attempting to resolve configuration file from: ${configFile}`)
+  console.debug(`Attempting to resolve configuration file from: ${configFile.filter(Boolean).join(', ')}`)
   console.debug(`Using base directory: ${loadBase}`)
 
   const [currentFile, ...remainingFiles] = configFile.filter(Boolean)
